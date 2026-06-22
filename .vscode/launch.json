@@ -1,0 +1,24 @@
+{
+  // VS Code launch configuration schema version
+  "version": "0.2.0",
+  "configurations": [
+    {
+      // Display name shown in the Run & Debug dropdown
+      "name": "Run Extension",
+      // Launches a new VS Code Extension Host window to test the extension
+      "type": "extensionHost",
+      // "launch" starts a new process (vs "attach" which connects to a running one)
+      "request": "launch",
+      // Tells the Extension Host where to load the extension from  ( i.e this workspace)
+      "args": [
+        "--extensionDevelopmentPath=${workspaceFolder}"
+      ],
+      // Glob pattern for compiled JS files; used by the debugger to map breakpoints
+      "outFiles": [
+        "${workspaceFolder}/out/**/*.js"
+      ],
+      // Runs "npm run compile" before launching to ensure the latest code is built
+      "preLaunchTask": "npm: compile"
+    }
+  ]
+}

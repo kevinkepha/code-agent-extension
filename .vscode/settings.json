@@ -1,0 +1,8 @@
+{
+    "codeAgent.useDockerSandbox": true,
+    "codeAgent.sandboxExecutionMode": "wsl",
+    "codeAgent.sandboxContainerName": "code-agent-sandbox",
+    "codeAgent.sandboxWorkspaceMount": "/workspace",
+    "codeAgent.sandboxWslCommand": "wsl",
+    "codeAgent.sandboxDockerCommand": "docker"
+}

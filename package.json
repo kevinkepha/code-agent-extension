@@ -1,0 +1,127 @@
+{
+  "name": "code-agent",
+  "displayName": "Code Agent (OpenAI)",
+  "description": "Chat with an OpenAI-powered agent that proposes code edits you review and approve before they touch your files.",
+  "version": "0.1.0",
+  "publisher": "local-dev",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onView:codeAgent.chatView"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "codeAgentContainer",
+          "title": "Code Agent",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "codeAgentContainer": [
+        {
+          "type": "webview",
+          "id": "codeAgent.chatView",
+          "name": "Chat"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "codeAgent.openChat",
+        "title": "Code Agent: Open Chat"
+      },
+      {
+        "command": "codeAgent.clearChat",
+        "title": "Code Agent: Clear Conversation"
+      },
+      {
+        "command": "codeAgent.openAuditLogs",
+        "title": "Code Agent: Open Audit Logs Folder"
+      }
+    ],
+    "configuration": {
+      "title": "Code Agent",
+      "properties": {
+        "codeAgent.openaiApiKey": {
+          "type": "string",
+          "default": "",
+          "description": "OpenAI API key. Prefer setting the OPENAI_API_KEY environment variable instead of storing it here."
+        },
+        "codeAgent.model": {
+          "type": "string",
+          "default": "gpt-4.1",
+          "description": "OpenAI model to use for chat and edit proposals."
+        },
+        "codeAgent.maxContextChars": {
+          "type": "number",
+          "default": 12000,
+          "description": "Max characters of the active file to include as context per request."
+        },
+        "codeAgent.useDockerSandbox": {
+          "type": "boolean",
+          "default": false,
+          "description": "If true, approved run_command actions execute in a Docker container through WSL instead of on the host."
+        },
+        "codeAgent.sandboxContainerName": {
+          "type": "string",
+          "default": "code-agent-sandbox",
+          "description": "Name of the Docker container used when Docker sandbox mode is enabled."
+        },
+        "codeAgent.sandboxWorkspaceMount": {
+          "type": "string",
+          "default": "/workspace",
+          "description": "Container path where the workspace is mounted for sandbox command execution."
+        },
+        "codeAgent.sandboxExecutionMode": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "wsl",
+            "native"
+          ],
+          "default": "auto",
+          "description": "How sandbox docker commands are executed: auto (WSL on Windows, native elsewhere), wsl (always via WSL), or native (direct docker command)."
+        },
+        "codeAgent.sandboxWslCommand": {
+          "type": "string",
+          "default": "wsl",
+          "description": "Command used when sandboxExecutionMode resolves to wsl (for example 'wsl' or 'wsl.exe')."
+        },
+        "codeAgent.sandboxDockerCommand": {
+          "type": "string",
+          "default": "docker",
+          "description": "Docker CLI command used for sandbox execution in native mode (for example 'docker' or a full path)."
+        },
+        "codeAgent.fallbackModels": {
+          "type": "string",
+          "default": "",
+          "description": "Comma-separated fallback OpenAI models to try if the primary model fails."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.43",
+    "@types/vscode": "^1.125.0",
+    "typescript": "^5.9.3"
+  },
+  "dependencies": {
+    "openai": "^4.104.0"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}

@@ -1,0 +1,73 @@
+Updated todo list
+
+You’re asking what gaps remain between your extension and a production-grade coding assistant like me, so I’ll do a quick capability audit of the current code and then give you a prioritized missing-features list. I’m reading the current orchestration, tooling, and config files first so the recommendations are concrete.
+
+Read [](file:///c%3A/Users/PC/Documents/Tuts/proj/code-agent-extension/code-agent-extension/src/webview/chatViewProvider.ts)
+
+Read [](file:///c%3A/Users/PC/Documents/Tuts/proj/code-agent-extension/code-agent-extension/src/agents/coderAgent.ts)
+
+Read [](file:///c%3A/Users/PC/Documents/Tuts/proj/code-agent-extension/code-agent-extension/src/tools/editTools.ts)
+
+Read [](file:///c%3A/Users/PC/Documents/Tuts/proj/code-agent-extension/code-agent-extension/src/tools/fileTools.ts)
+
+Read [](file:///c%3A/Users/PC/Documents/Tuts/proj/code-agent-extension/code-agent-extension/src/tools/commandTools.ts)
+
+Quick delta: the loop and activity log are in place, but I still need to check activation/config surfaces to identify what’s missing for “works like Copilot” at system level (not just loop mechanics). I’m now reviewing extension registration and settings.
+
+Read [](file:///c%3A/Users/PC/Documents/Tuts/proj/code-agent-extension/code-agent-extension/src/extension.ts)
+
+Read [](file:///c%3A/Users/PC/Documents/Tuts/proj/code-agent-extension/code-agent-extension/package.json)
+
+Read [](file:///c%3A/Users/PC/Documents/Tuts/proj/code-agent-extension/code-agent-extension/README.md)
+
+Read [](file:///c%3A/Users/PC/Documents/Tuts/proj/code-agent-extension/code-agent-extension/src/openaiClient.ts)
+
+Closest answer: you already have a solid base, but you are still missing the “platform” layers that make assistants feel reliable, autonomous, and safe at scale.
+
+**What’s already strong**
+1. Human approval gates for edit/run flows in chatViewProvider.ts.
+2. Workspace containment + command risk controls in guard.ts.
+3. Planner → coder orchestration with streaming in plannerAgent.ts and coderAgent.ts.
+
+**What’s missing to feel like Copilot-level**
+1. Symbol-aware editing and navigation  
+Today edits are full-file replacements via editTools.ts.  
+You need AST/LSP-driven operations (rename symbol, find references, insert at symbol, code actions) for precision and fewer regressions.
+
+2. Diagnostics-driven loop closure  
+Your verify loop is command-exit based in chatViewProvider.ts.  
+You still need direct integration with Problems panel diagnostics and test failure parsing so the agent can target exact errors automatically.
+
+3. Better context retrieval than active-file + file list  
+Context is mostly active file + shallow tree from coderAgent.ts and fileTools.ts.  
+You need repo indexing, semantic retrieval, symbol graph, and relevance ranking to avoid missing the right files.
+
+4. Real sandboxing  
+You correctly note there is no OS sandbox in README.md and commandTools.ts.  
+To match “safe by default,” run commands in isolated environments (container/VM, restricted FS/network, resource caps, kill policies).
+
+5. Durable memory and task state  
+History is in-memory only in chatViewProvider.ts.  
+You need persisted conversation state, task checkpoints, resumable runs, and repo-scoped memory.
+
+6. Multi-model robustness and fallback strategy  
+Single model config in openaiClient.ts and package.json.  
+You need routing by task type, fallback models, retry policies, timeout tiers, and cost/latency budgets.
+
+7. Non-blocking job system  
+Current busy lock allows one request at a time in chatViewProvider.ts.  
+You need queued/background jobs, cancellation, progress states, and per-step retry policies.
+
+8. Richer tool surface  
+Current tools are list/read/edit/run.  
+You need git-aware tools (branch, commit, diff summary), search/replace tools, symbol tools, test runners by framework, package manager awareness, and dependency/security scanners.
+
+9. Trust and observability layer  
+Activity timeline is good in main.js and main.css, but you still need structured run logs, deterministic replay, audit trails, and policy rule explanations.
+
+10. Productization essentials  
+Missing settings for policy profiles, enterprise auth, secret redaction, telemetry controls, and robust error UX in package.json and extension.ts.
+
+If you want, I can convert this into a concrete build roadmap (Phase 1, 2, 3) with exact files to change first and minimal viable implementation for each gap.
+
+Created 3 todos  
